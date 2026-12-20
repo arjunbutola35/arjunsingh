@@ -2,15 +2,16 @@ pipeline {
     agent any
 
     environment {
-        TARGET_HOST = '172.10.1.130'
         TARGET_USER = 'ec2-user'
         SSH_CRED_ID = 'ec2-deploy-ssh'
+        IP_CRED_ID  = 'apache-server-ip'
     }
 
     stages {
 
         stage('Deploy to Apache') {
             steps {
+               withCredentials([string(credentialsId: IP_CRED_ID, variable: 'TARGET_HOST')]) {
                 sshagent(credentials: [SSH_CRED_ID]) {
                     sh '''
                         scp -o StrictHostKeyChecking=no index.html ${TARGET_USER}@${TARGET_HOST}:/tmp/index.html
