@@ -8,22 +8,6 @@ pipeline {
     }
 
     stages {
-        stage('Create index.html') {
-            steps {
-                writeFile file: 'index.html', text: '''<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Apache CI/CD Demo</title>
-</head>
-<body>
-  <h1>Deployed via Jenkins</h1>
-  <p>Simple index.html rollout is working.</p>
-</body>
-</html>
-'''
-            }
-        }
 
         stage('Deploy to Apache') {
             steps {
